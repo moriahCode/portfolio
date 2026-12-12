@@ -3,151 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moriah Senou — Portfolio</title>
+    <title>Accueil — Moriah Senou</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
 <header class="site-header">
-    <p class="logo">moriah<span>.senou</span></p>
-    <p class="tagline">Étudiante en informatique · systèmes, réseaux & développement</p>
+    <p class="logo"><a href="index.html" style="text-decoration:none">moriah<span>.senou</span></a></p>
+    <p class="tagline">Étudiante en informatique · systèmes, réseaux &amp; développement</p>
     <nav class="menu">
-        <a href="#accueil" class="active">Accueil</a>
-        <a href="#apropos">À propos</a>
-        <a href="#projets">Projets</a>
-        <a href="#competences">Compétences</a>
-        <a href="#veille">Veille</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html" class="active">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="competences.html">Compétences</a>
+        <a href="projets.html">Projets</a>
+        <a href="formation.html">Formation</a>
+        <a href="stage.html">Stage</a>
+        <a href="veille.html">Veille</a>
+        <a href="contact.html">Contact</a>
     </nav>
 </header>
-
 <main>
 
-    <section id="accueil" class="hero">
+    <section class="hero">
         <div class="hero-texte">
-            <p class="eyebrow">SECTION 01</p>
+            <p class="eyebrow">Étudiante en BTS SIO · option SISR</p>
             <h1>Moriah Senou</h1>
-            <p class="accroche">
-                Étudiante en informatique, je m'intéresse aux systèmes, aux réseaux
-                et au développement d'applications. Curieuse, rigoureuse, toujours
-                prête à apprendre.
-            </p>
+            <p class="accroche">Étudiante en informatique, je m'intéresse à l'administration des systèmes et des réseaux, au matériel et au support aux utilisateurs. Sérieuse et motivée, je cherche un stage pour mettre en pratique mes connaissances.</p>
             <div class="boutons">
-                <a href="#projets" class="btn btn-plein">Voir mes projets</a>
-                <a href="#contact" class="btn">Me contacter</a>
+                <a href="projets.html" class="btn btn-plein">Voir mes projets</a>
+                <a href="contact.html" class="btn">Me contacter</a>
+                <a href="#cv" class="btn">Voir mon CV</a>
             </div>
         </div>
         <div class="hero-carte">
-            <p class="carte-titre">en recherche de stage</p>
-            <p class="carte-texte">Stage SISR · mai–juin 2027</p>
-            <p class="carte-texte">Mobilité : Tulle, Brive et alentours</p>
+            <p class="carte-titre">Recherche de stage</p>
+            <p class="carte-texte">Stage SISR · du 18 mai au 26 juin 2027</p>
+            <p class="carte-texte">Mobilité : Tulle, Brive-la-Gaillarde et alentours</p>
+            <p class="carte-texte"><a href="stage.html">En savoir plus sur le stage</a></p>
         </div>
     </section>
 
-    <section id="apropos" class="section">
-        <p class="eyebrow">SECTION 02</p>
-        <h2>À propos</h2>
-        <p class="texte">
-            Je suis en BTS SIO option SISR au lycée Bahuet, et en parallèle en
-            première année de licence informatique à l'Université de Nantes.
-            Je m'intéresse à l'administration des systèmes, aux réseaux, au
-            matériel et au support aux utilisateurs.
-        </p>
-        <p class="texte">
-            Avant cela, j'ai suivi ma scolarité au Lycée Français de Lomé (Togo),
-            où j'ai obtenu mon diplôme avec mention.
-        </p>
+    <section class="section">
+        <p class="eyebrow">Objectif professionnel</p>
+        <h2>Devenir administratrice réseaux</h2>
+        <p class="texte">Je souhaite d'abord développer mes compétences en administration systèmes et réseaux, puis évoluer vers des fonctions d'ingénieure réseaux.</p>
     </section>
 
-    <section id="projets" class="section">
-        <p class="eyebrow">SECTION 03</p>
-        <h2>Projets</h2>
+    <section class="section">
+        <p class="eyebrow">Aperçu</p>
+        <h2>Projets récents</h2>
         <div class="grille">
-            <article class="carte">
-                <p class="eyebrow">Cas d'entreprise · BTS SIO</p>
-                <h3>TechSolutions</h3>
-                <p class="texte">Préconisation matérielle et réseau, puis site vitrine dynamique en PHP et MySQL, pour une entreprise fictive.</p>
-                <div class="tags">
-                    <span class="tag">PHP</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Réseau</span>
-                </div>
-                <p><a class="btn" href="projets/techsolutions.html">Voir le projet</a></p>
-            </article>
-            <article class="carte">
-                <p class="eyebrow">Projet de sécurité · exercice fictif</p>
-                <h3>Sensibilisation au phishing</h3>
-                <p class="texte">Campagne de simulation de phishing sur six services, avec résultats agrégés et recommandations.</p>
-                <div class="tags">
-                    <span class="tag">Sécurité</span>
-                    <span class="tag">Sensibilisation</span>
-                </div>
-                <p><a class="btn" href="projets/phishing.html">Voir le projet</a></p>
-            </article>
+            <article class="carte"><h3><a href="projets/techsolutions.html">TechSolutions</a></h3><p class="texte">Préconisation matérielle et réseau, puis site vitrine en PHP et MySQL.</p></article>
+            <article class="carte"><h3><a href="projets/phishing.html">Sensibilisation au phishing</a></h3><p class="texte">Exercice de simulation de phishing, résultats agrégés et recommandations.</p></article>
         </div>
     </section>
 
-    <section id="competences" class="section">
-        <p class="eyebrow">SECTION 04</p>
-        <h2>Compétences</h2>
-        <div class="competences">
-            <div>
-                <h3>Systèmes & réseaux</h3>
-                <div class="tags">
-                    <span class="tag">Linux / Unix</span>
-                    <span class="tag">Terminal</span>
-                    <span class="tag">Adressage IP</span>
-                    <span class="tag">TCP/IP</span>
-                    <span class="tag">Équipements réseau</span>
-                </div>
-            </div>
-            <div>
-                <h3>Matériel & support</h3>
-                <div class="tags">
-                    <span class="tag">Montage de PC</span>
-                    <span class="tag">Diagnostic</span>
-                    <span class="tag">Composants</span>
-                </div>
-            </div>
-            <div>
-                <h3>Programmation & données</h3>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">C++</span>
-                    <span class="tag">HTML / CSS</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">SQL</span>
-                    <span class="tag">Git / GitHub</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="veille" class="section">
-        <p class="eyebrow">SECTION 05</p>
-        <h2>Veille informationnelle</h2>
-        <p class="texte">Cette section sera complétée prochainement.</p>
-    </section>
-
-    <section id="contact" class="section">
-        <p class="eyebrow">SECTION 06</p>
-        <h2>Contact</h2>
-        <ul class="contact-liste">
-            <li>Email : <a href="mailto:senoumoriah22@gmail.com">senoumoriah22@gmail.com</a></li>
-            <li>Téléphone : 07 44 19 54 95</li>
-            <li>Mobilité : Tulle, Brive-la-Gaillarde et alentours</li>
-        </ul>
+    <section class="section" id="cv">
+        <p class="eyebrow">CV</p>
+        <h2>Mon CV</h2>
+        <p class="texte"><a class="btn" href="documents/CV_Moriah_Senou.pdf" target="_blank" rel="noopener">Voir mon CV</a> <a class="btn" href="documents/CV_Moriah_Senou.pdf" download>Télécharger mon CV</a></p>
+        <p class="texte"><em>[Fichier CV à ajouter dans le dossier documents/.]</em></p>
     </section>
 
 </main>
-
 <footer class="site-footer">
     <p>© 2026 Moriah Senou · Portfolio</p>
 </footer>
-
 </body>
 </html>
