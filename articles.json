@@ -1,1 +1,15 @@
-{}
+{
+  "articles": [
+    {
+      "id": 52,
+      "titre": "Cloudflare suspend son DNS 1.1.1.1 en Belgique sur fond de blocage judiciaire",
+      "resume": "Cloudflare a annoncé la suspension de son résolveur DNS public 1.1.1.1 en Belgique à partir de janvier 2027. Cette décision fait suite au refus du fournisseur américain d'appliquer une décision de justice exigeant le blocage de sites de diffusion illégale. Cette mesure pourrait impacter les entreprises et administrations dépendantes de ce service réseau.",
+      "informations_techniques": "Cloudflare, service DNS public 1.1.1.1, résolveur DNS, blocage judiciaire",
+      "domaine": "Infrastructures réseau et gouvernance d'Internet",
+      "interet_bts": "Permet de comprendre les enjeux de la gestion des infrastructures réseaux, la dépendance des entreprises envers des fournisseurs de services étrangers et l'impact des décisions réglementaires et judiciaires sur les réseaux.",
+      "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/cloudflare-suspend-son-dns-1-1-1-1-en-belgique-sur-fond-de-blocage-judiciaire",
+      "date_publication": "2026-12-11 11:48:57",
+      "score_pertinence": 85
+    }
+  ]
+}
