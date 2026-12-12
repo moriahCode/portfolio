@@ -96,7 +96,7 @@ main {
 
 .eyebrow {
     font-family: var(--titre);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--gris);
@@ -331,4 +331,22 @@ main > section:nth-child(5) { animation-delay: .32s; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Accessibilité : focus clavier visible et texte réservé aux lecteurs d'écran */
+:focus-visible {
+    outline: 3px solid var(--noir);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
