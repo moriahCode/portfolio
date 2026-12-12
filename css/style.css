@@ -1,12 +1,10 @@
 /* Palette : fond bleu très pâle, noir, bordures fines */
 :root {
-    --fond: #f7f6f2;
+    --fond: #f3f8fc;
     --noir: #111;
-    --gris: #5a5f66;
-    --bleu: #1d6fd1;
-    --bleu-clair: #e6f0fb;
+    --gris: #555;
     --bord: #111;
-    --ombre: 0 10px 26px rgba(20, 40, 70, 0.10);
+    --ombre: 0 6px 18px rgba(0, 0, 0, 0.08);
     --titre: 'Space Mono', monospace;
     --texte: 'Rubik', sans-serif;
 }
@@ -273,62 +271,4 @@ h3 {
         padding: 0.7rem 0.9rem;
         font-size: 0.65rem;
     }
-}
-
-/* ---- Ajustements chaleureux (DA conservée) ---- */
-body { background: var(--fond); }
-
-h1, h2 { position: relative; }
-h2::after {
-    content: "";
-    display: block;
-    width: 48px;
-    height: 4px;
-    margin-top: 0.6rem;
-    background: var(--bleu);
-    border-radius: 2px;
-}
-
-.section { padding: 5rem 0 1.5rem; }
-
-.menu a:hover,
-.menu a.active { background: var(--noir); color: var(--fond); }
-
-.btn-plein { background: var(--bleu); border-color: var(--bleu); color: #fff; }
-.btn-plein:hover { background: var(--noir); border-color: var(--noir); }
-
-.btn, .btn-plein {
-    border-radius: 999px;
-    transition: transform .2s ease, background .2s ease, color .2s ease;
-}
-.btn:hover, .btn-plein:hover { transform: translateY(-2px); }
-
-.carte, .hero-carte {
-    border-radius: 18px;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-.carte:hover, .hero-carte:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(20, 40, 70, 0.16);
-}
-
-.tag { border-radius: 999px; transition: background .2s ease, color .2s ease; }
-.tag:hover { background: var(--bleu-clair); border-color: var(--bleu); color: var(--bleu); }
-
-.carte-titre { color: var(--bleu); }
-.eyebrow { color: var(--bleu); }
-
-/* Apparition douce au chargement */
-@keyframes monter {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
-}
-main > section, .site-header { animation: monter .6s ease both; }
-main > section:nth-child(2) { animation-delay: .08s; }
-main > section:nth-child(3) { animation-delay: .16s; }
-main > section:nth-child(4) { animation-delay: .24s; }
-main > section:nth-child(5) { animation-delay: .32s; }
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
 }
