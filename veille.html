@@ -29,12 +29,79 @@
     <section class="section">
         <p class="eyebrow">Veille informationnelle</p>
         <h2>Veille</h2>
-        <p class="texte"><em>[Page à compléter : sujet, sources, automatisation n8n, articles sélectionnés. Sera ajoutée quand le workflow sera en place.]</em></p>
+        <p class="texte">Thème principal : <strong>la souveraineté technologique et des infrastructures numériques</strong> (souveraineté numérique, dépendance aux fournisseurs étrangers, réseaux et centres de données, cloud souverain, alternatives européennes).</p>
+        <p class="texte">Les articles sont récupérés automatiquement depuis des flux RSS, analysés par une IA, puis validés à la main avant publication. Seuls les articles que je valide apparaissent ci-dessous.</p>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">Articles sélectionnés</p>
+        <div id="articles" class="grille" aria-live="polite">
+            <p class="texte">Chargement des articles…</p>
+        </div>
     </section>
 
 </main>
 <footer class="site-footer">
     <p>© 2026 Moriah Senou · Portfolio</p>
 </footer>
+<script>
+(function () {
+    var conteneur = document.getElementById('articles');
+
+    function texte(tag, classe, contenu) {
+        var el = document.createElement(tag);
+        if (classe) el.className = classe;
+        el.textContent = contenu || '';
+        return el;
+    }
+
+    function message(contenu) {
+        conteneur.innerHTML = '';
+        conteneur.appendChild(texte('p', 'texte', contenu));
+    }
+
+    function carte(article) {
+        var c = document.createElement('article');
+        c.className = 'carte';
+        c.appendChild(texte('p', 'eyebrow', article.domaine || 'Veille'));
+        c.appendChild(texte('h3', '', article.titre));
+        if (article.date_publication) c.appendChild(texte('p', 'texte', article.date_publication));
+        if (article.resume) c.appendChild(texte('p', 'texte', article.resume));
+        if (article.interet_bts) c.appendChild(texte('p', 'texte', 'Intérêt pour mon BTS : ' + article.interet_bts));
+        if (article.informations_techniques) c.appendChild(texte('p', 'texte', 'Technologies : ' + article.informations_techniques));
+        if (article.score_pertinence !== undefined) c.appendChild(texte('p', 'texte', 'Score de pertinence : ' + article.score_pertinence + ' / 100'));
+        if (article.lien) {
+            var a = document.createElement('a');
+            a.className = 'btn';
+            a.href = article.lien;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'Lire l\'article source';
+            c.appendChild(a);
+        }
+        return c;
+    }
+
+    fetch('articles.json', { cache: 'no-cache' })
+        .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function (data) {
+            var articles = (data && Array.isArray(data.articles)) ? data.articles : [];
+            if (articles.length === 0) {
+                message('Aucun article publié pour le moment.');
+                return;
+            }
+            conteneur.innerHTML = '';
+            articles.forEach(function (article) {
+                conteneur.appendChild(carte(article));
+            });
+        })
+        .catch(function () {
+            message('Les articles n\'ont pas pu être chargés. Réessaie plus tard.');
+        });
+})();
+</script>
 </body>
 </html>
