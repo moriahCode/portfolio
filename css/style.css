@@ -888,3 +888,47 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
     main.panneau { width: calc(100% - 1.2rem); padding: 1rem; }
     .titre-page { font-size: clamp(2.5rem, 13vw, 4rem); }
 }
+
+
+/* En-tête compact : identité intégrée directement à la navigation */
+.site-header {
+    padding-top: 0;
+}
+.site-header::before {
+    content: none;
+    display: none;
+}
+.menu {
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 0;
+}
+.menu .menu-brand {
+    flex: 0 0 auto;
+    margin-right: .4rem;
+    padding-left: var(--g);
+    padding-right: clamp(.9rem, 2vw, 1.6rem);
+    font-family: var(--titre);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.06em;
+    text-transform: none;
+    white-space: nowrap;
+    border-right: 2px solid var(--encre);
+}
+.menu .menu-brand span {
+    color: var(--accent);
+}
+.menu .menu-brand:hover {
+    background: transparent;
+    color: var(--encre);
+}
+@media (max-width: 820px) {
+    .menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .menu .menu-brand {
+        padding-left: 1rem;
+    }
+}
