@@ -855,17 +855,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 }
 
 
-/* Signature commune et hiérarchie des pages internes */
-.site-header::before {
-    content: "PORTFOLIO TECHNIQUE  /  BTS SIO — SISR  /  2026";
-    display: block;
-    margin-bottom: .85rem;
-    color: var(--gris);
-    font-family: var(--titre);
-    font-size: .62rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-}
+/* Hiérarchie des pages internes */
 .titre-page {
     max-width: 1050px;
     font-size: clamp(2.8rem, 7vw, 6rem);
@@ -884,7 +874,6 @@ main.panneau > section:first-child { padding-top: 0; }
 main.panneau > section + section { border-top: 1px solid var(--ligne); }
 .date-badge { background: var(--accent); color: #fff; border-color: var(--encre); }
 @media (max-width: 560px) {
-    .site-header::before { font-size: .55rem; letter-spacing: .07em; }
     main.panneau { width: calc(100% - 1.2rem); padding: 1rem; }
     .titre-page { font-size: clamp(2.5rem, 13vw, 4rem); }
 }
@@ -893,10 +882,6 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 /* En-tête compact : identité intégrée directement à la navigation */
 .site-header {
     padding-top: 0;
-}
-.site-header::before {
-    content: none;
-    display: none;
 }
 .menu {
     align-items: center;
