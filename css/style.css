@@ -198,6 +198,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .chapeau { max-width: 640px; color: var(--gris); margin: 0; }
 
 .texte { max-width: 700px; color: var(--gris); margin: 0 0 1rem; }
+.texte-stage { font-size: 0.94rem; line-height: 1.65; }
 .texte strong { color: var(--encre); }
 
 .surligne {
