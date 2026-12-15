@@ -1,26 +1,26 @@
 {
   "articles": [
     {
-      "id": 52,
-      "titre": "Cloudflare suspend son DNS 1.1.1.1 en Belgique sur fond de blocage judiciaire",
-      "resume": "Cloudflare a annoncé la suspension de son résolveur DNS public 1.1.1.1 en Belgique à partir de janvier 2027. Cette décision fait suite au refus du fournisseur américain d'appliquer une décision de justice exigeant le blocage de sites de diffusion illégale. Cette mesure pourrait impacter les entreprises et administrations dépendantes de ce service réseau.",
-      "informations_techniques": "Cloudflare, service DNS public 1.1.1.1, résolveur DNS, blocage judiciaire",
-      "domaine": "Infrastructures réseau et gouvernance d'Internet",
-      "interet_bts": "Permet de comprendre les enjeux de la gestion des infrastructures réseaux, la dépendance des entreprises envers des fournisseurs de services étrangers et l'impact des décisions réglementaires et judiciaires sur les réseaux.",
-      "lien": "https://www.lemondeinformatique.fr/infrastructure-cloud/cloudflare-suspend-son-dns-1-1-1-1-en-belgique-sur-fond-de-blocage-judiciaire",
-      "date_publication": "2026-12-11 11:48:57",
-      "score_pertinence": 85
+      "id": 95,
+      "titre": "Inria veut réduire la dépendance technologique de l'Europe grâce à la R&D industrielle",
+      "resume": "Inria détaille sa stratégie lors du sommet Adopt AI pour renforcer la souveraineté numérique européenne en rapprochant la recherche publique des besoins industriels. L'institut s'appuie sur une vingtaine de partenariats stratégiques, des communs logiciels et le soutien aux start-up pour réduire la dépendance technologique de l'Europe.",
+      "informations_techniques": "Inria, Shahin Hodjati, communs logiciels, start-up technologiques, R&D industrielle",
+      "domaine": "Souveraineté numérique et R&D",
+      "interet_bts": "Cet article intéresse les étudiants en BTS SIO option SISR en abordant la thématique de la réduction de la dépendance technologique européenne, la valorisation des communs logiciels et les collaborations entre recherche publique et industrie, qui touchent aux choix d'infrastructures et de solutions logicielles souveraines.",
+      "lien": "https://www.lemondeinformatique.fr/it-direction/inria-veut-reduire-la-dependance-technologique-de-l-europe-grace-a-la-r-d-industrielle",
+      "date_publication": "2026-12-14 11:30:00",
+      "score_pertinence": 95
     },
     {
       "id": 100,
       "titre": "EY France mobilise 600 experts dans un pôle Défense et Sécurité",
-      "resume": "EY France regroupe 600 experts en cybersécurité, cloud et intelligence artificielle au sein d'un nouveau pôle Défense et Sécurité basé au Campus Cyber. Cette structure vise à renforcer l'accompagnement dans ces domaines stratégiques et prévoit une collaboration avec la société ChapsVision.",
+      "resume": "EY France rassemble 600 experts en cybersécurité, cloud, intelligence artificielle et conseil au sein d'un nouveau pôle Défense et Sécurité. Basée au Campus Cyber et dirigée par Dorothée Belle, cette structure prévoit une collaboration technologique avec ChapsVision.",
       "informations_techniques": "Cybersécurité, cloud, intelligence artificielle, Campus Cyber, ChapsVision",
       "domaine": "Cybersécurité et Défense",
-      "interet_bts": "Cet article illustre l'importance croissante des enjeux de cybersécurité, de cloud et de protection des données dans le secteur de la défense, ce qui touche aux aspects de sécurité et d'infrastructure abordés en BTS SIO option SISR.",
+      "interet_bts": "Cet article illustre l'organisation des prestataires de services informatiques autour des enjeux stratégiques de défense, de cybersécurité et de protection des données, ce qui touche aux aspects réglementaires et sécuritaires abordés en BTS SIO SISR.",
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ey-france-mobilise-600-experts-dans-un-pole-defense-et-securite",
       "date_publication": "2026-12-14 09:15:01",
-      "score_pertinence": 75
+      "score_pertinence": 80
     }
   ]
 }
