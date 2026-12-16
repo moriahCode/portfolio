@@ -1229,3 +1229,24 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* Veille : réduire la largeur des cartes sans réduire leur hauteur. */
+#articles .veille-grille {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 320px));
+    justify-content: start;
+    align-items: start;
+    gap: 1.2rem;
+}
+#articles .veille-grille > .veille-carte {
+    width: 100%;
+    max-width: 320px;
+}
+@media (max-width: 700px) {
+    #articles .veille-grille {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    }
+    #articles .veille-grille > .veille-carte {
+        max-width: none;
+    }
+}
