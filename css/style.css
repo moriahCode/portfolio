@@ -920,44 +920,6 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 }
 
 
-/* ---------- Cartes plus compactes : compétences et veille ---------- */
-/* Les cartes de compétences gardent leur hauteur naturelle au lieu de
-   s'étirer sur toute la hauteur de la carte la plus longue. */
-.competences {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 1rem;
-}
-.competences > .carte {
-    height: auto;
-    align-self: start;
-    padding: 1.1rem;
-}
-.competences .carte-tete {
-    gap: .7rem;
-    margin-bottom: .65rem;
-}
-.competences .carte-tete .icone {
-    width: 44px;
-    height: 44px;
-}
-.competences .carte-tete .icone .ico {
-    width: 22px;
-    height: 22px;
-}
-.competences .carte-tete h3 {
-    font-size: .98rem;
-}
-.competences .carte-tete .texte {
-    font-size: .88rem;
-    line-height: 1.45;
-    margin-bottom: 0;
-}
-.competences .carte .tag {
-    padding: .3rem .5rem;
-    font-size: .62rem;
-}
-
 /* Articles de veille : conserver les informations, mais limiter leur
    hauteur visuelle pour faciliter le survol de la liste. */
 #articles {
