@@ -171,10 +171,18 @@
         if (interet) ul.appendChild(interet);
         if (techno) ul.appendChild(techno);
         if (ul.children.length) {
-            var details = el('details', 'veille-plus');
-            details.appendChild(el('summary', '', 'Voir l’analyse'));
-            details.appendChild(ul);
-            c.appendChild(details);
+            var boutonAnalyse = el('button', 'veille-plus', 'Voir l’analyse');
+            boutonAnalyse.type = 'button';
+            boutonAnalyse.setAttribute('aria-expanded', 'false');
+            ul.hidden = true;
+            boutonAnalyse.addEventListener('click', function () {
+                var ouvert = boutonAnalyse.getAttribute('aria-expanded') === 'true';
+                ul.hidden = ouvert;
+                boutonAnalyse.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+                boutonAnalyse.textContent = ouvert ? 'Voir l’analyse' : 'Masquer l’analyse';
+            });
+            c.appendChild(boutonAnalyse);
+            c.appendChild(ul);
         }
 
         var bas = el('div', 'carte-bas');
