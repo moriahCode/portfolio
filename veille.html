@@ -52,9 +52,9 @@
 </section>
 
 <section class="section">
-    <div class="entete"><p class="eyebrow">Articles</p><h2>Articles sélectionnés</h2></div>
-    <div class="tuiles stats-veille"><div class="tuile"><strong id="nb-articles">–</strong><span>articles publiés</span></div></div>
-    <div id="articles" class="grille" aria-live="polite">
+    <div class="entete"><p class="eyebrow">Archives</p><h2>La veille, année par année</h2><p class="chapeau">Les articles sont classés selon leur date de publication d'origine. La date de mise à jour du portfolio est indiquée séparément.</p></div>
+    <div class="veille-meta"><span><strong id="nb-articles">–</strong> articles sélectionnés</span><span id="maj-veille">Mise à jour du portfolio : vérification…</span></div>
+    <div id="articles" class="veille-archives" aria-live="polite">
         <p class="texte">Chargement des articles…</p>
     </div>
     <noscript><p class="texte">Cette liste nécessite JavaScript pour s'afficher.</p></noscript>
@@ -122,67 +122,121 @@
 (function () {
     var conteneur = document.getElementById('articles');
     var compteur = document.getElementById('nb-articles');
-    var ICONE = function (n) { return '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
+    var maj = document.getElementById('maj-veille');
+    var ICONE = '<svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>';
 
     function el(tag, classe, contenu) {
         var e = document.createElement(tag);
         if (classe) e.className = classe;
-        if (contenu) e.textContent = contenu;
+        if (contenu !== undefined && contenu !== null) e.textContent = contenu;
         return e;
     }
-    function message(txt) { conteneur.innerHTML = ''; conteneur.appendChild(el('p', 'texte', txt)); }
-    function date(s) {
-        if (!s) return '';
-        var d = new Date(String(s).replace(' ', 'T'));
-        return isNaN(d) ? String(s) : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    function parseDate(value) {
+        if (!value) return null;
+        var d = new Date(String(value).replace(' ', 'T'));
+        return isNaN(d.getTime()) ? null : d;
+    }
+    function formatDate(value) {
+        var d = parseDate(value);
+        return d ? d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Date non précisée';
     }
     function ligne(icone, label, valeur) {
+        if (!valeur) return null;
         var li = document.createElement('li');
-        li.innerHTML = ICONE(icone);
-        var s = document.createElement('span');
-        var b = el('strong', '', label + ' : ');
-        s.appendChild(b); s.appendChild(document.createTextNode(valeur));
-        li.appendChild(s);
+        li.innerHTML = '<span class="veille-puce">' + icone + '</span>';
+        var span = document.createElement('span');
+        var strong = el('strong', '', label + ' : ');
+        span.appendChild(strong);
+        span.appendChild(document.createTextNode(valeur));
+        li.appendChild(span);
         return li;
     }
     function carte(a) {
-        var c = el('article', 'carte reveler visible');
+        var c = el('article', 'carte reveler visible veille-carte');
         var tete = el('div', 'carte-tete');
-        var ic = el('span', 'icone'); ic.innerHTML = ICONE('book');
+        var ic = el('span', 'icone');
+        ic.innerHTML = ICONE;
         var bloc = document.createElement('div');
         if (a.domaine) bloc.appendChild(el('span', 'badge', a.domaine));
         bloc.appendChild(el('h3', '', a.titre || 'Sans titre'));
-        tete.appendChild(ic); tete.appendChild(bloc); c.appendChild(tete);
-        if (a.resume) c.appendChild(el('p', 'texte', a.resume));
-        var ul = el('ul', 'carte-liste');
-        if (a.interet_bts) ul.appendChild(ligne('cap', 'Intérêt pour mon BTS', a.interet_bts));
-        if (a.informations_techniques) ul.appendChild(ligne('terminal', 'Technologies', a.informations_techniques));
-        if (ul.children.length) c.appendChild(ul);
+        tete.appendChild(ic);
+        tete.appendChild(bloc);
+        c.appendChild(tete);
+
+        if (a.resume) c.appendChild(el('p', 'texte veille-resume-carte', a.resume));
+
+        var ul = el('ul', 'carte-liste veille-infos');
+        var interet = ligne('⌁', 'Intérêt pour mon BTS', a.interet_bts);
+        var techno = ligne('›_', 'Technologies', a.informations_techniques);
+        if (interet) ul.appendChild(interet);
+        if (techno) ul.appendChild(techno);
+        if (ul.children.length) {
+            var details = el('details', 'veille-details');
+            details.appendChild(el('summary', '', 'Voir l’analyse'));
+            details.appendChild(ul);
+            c.appendChild(details);
+        }
+
         var bas = el('div', 'carte-bas');
-        var info = [date(a.date_publication), a.score_pertinence != null ? 'Pertinence ' + a.score_pertinence + '/100' : ''].filter(Boolean).join(' · ');
-        bas.appendChild(el('span', '', info));
+        var info = el('span', 'veille-date-carte', formatDate(a.date_publication) +
+            (a.score_pertinence != null ? ' · Pertinence ' + a.score_pertinence + '/100' : ''));
+        bas.appendChild(info);
         if (a.lien) {
-            var l = el('a', 'voir'); l.href = a.lien; l.target = '_blank'; l.rel = 'noopener';
-            l.innerHTML = 'Lire ' + ICONE('external') + '<span class="sr-only"> (s\'ouvre dans un nouvel onglet)</span>';
+            var l = el('a', 'voir', 'Lire ↗');
+            l.href = a.lien; l.target = '_blank'; l.rel = 'noopener';
             bas.appendChild(l);
         }
         c.appendChild(bas);
         return c;
     }
+    function message(txt) {
+        conteneur.innerHTML = '';
+        conteneur.appendChild(el('p', 'texte', txt));
+    }
+    function render(data) {
+        var liste = (data && Array.isArray(data.articles)) ? data.articles.slice() : [];
+        liste.sort(function(a,b) {
+            return String(b.date_publication || '').localeCompare(String(a.date_publication || ''));
+        });
+        compteur.textContent = liste.length;
+        if (!liste.length) { message('Aucun article publié pour le moment.'); return; }
+        conteneur.innerHTML = '';
+        var groupes = {};
+        liste.forEach(function(a) {
+            var d = parseDate(a.date_publication);
+            var annee = d ? String(d.getFullYear()) : 'Date inconnue';
+            if (!groupes[annee]) groupes[annee] = [];
+            groupes[annee].push(a);
+        });
+        Object.keys(groupes).sort(function(a,b) { return b.localeCompare(a); }).forEach(function(annee) {
+            var section = el('section', 'veille-annee');
+            var entete = el('div', 'veille-annee-tete');
+            entete.appendChild(el('h3', '', annee));
+            entete.appendChild(el('span', '', groupes[annee].length + (groupes[annee].length > 1 ? ' articles' : ' article')));
+            section.appendChild(entete);
+            var grille = el('div', 'grille veille-grille');
+            groupes[annee].forEach(function(a) { grille.appendChild(carte(a)); });
+            section.appendChild(grille);
+            conteneur.appendChild(section);
+        });
+    }
 
     fetch('articles.json', { cache: 'no-cache' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) {
-            var liste = (data && Array.isArray(data.articles)) ? data.articles : [];
-            compteur.textContent = liste.length;
-            if (!liste.length) { message('Aucun article publié pour le moment.'); return; }
-            conteneur.innerHTML = '';
-            liste.forEach(function (a) { conteneur.appendChild(carte(a)); });
-        })
-        .catch(function () {
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(render)
+        .catch(function() {
             compteur.textContent = '–';
             message("Les articles n'ont pas pu être chargés. Réessaie plus tard.");
         });
+
+    fetch('https://api.github.com/repos/moriahCode/portfolio/commits?path=articles.json&per_page=1')
+        .then(function(r) { if (!r.ok) throw new Error('GitHub API'); return r.json(); })
+        .then(function(commits) {
+            var stamp = commits && commits[0] && commits[0].commit && commits[0].commit.committer && commits[0].commit.committer.date;
+            if (stamp) maj.textContent = 'Veille mise à jour sur le portfolio le ' + new Date(stamp).toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+            else maj.textContent = 'Date de mise à jour indisponible';
+        })
+        .catch(function() { maj.textContent = 'Date de mise à jour temporairement indisponible'; });
 })();
 </script>
 </body>
