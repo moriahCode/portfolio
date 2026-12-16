@@ -21,6 +21,17 @@
       "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ey-france-mobilise-600-experts-dans-un-pole-defense-et-securite",
       "date_publication": "2026-12-14 09:15:01",
       "score_pertinence": 80
+    },
+    {
+      "id": 139,
+      "titre": "Pannes Azure et Microsoft 365, ministères piratés : un week-end sous tension pour l'IT",
+      "resume": "La direction générale du Trésor et plusieurs ministères français ont subi des cyberattaques au cours du week-end des 12 et 13 décembre 2026. Parallèlement, d'importantes pannes techniques ont perturbé les services cloud de Microsoft 365 (Outlook, Word, Excel). Une fuite de données touchant la compagnie aérienne Ryanair a également été signalée.",
+      "informations_techniques": "Microsoft 365, Azure, Outlook, Word, Excel, Direction générale du Trésor, ministères de la Santé et du Travail, Ryanair.",
+      "domaine": "Cybersécurité et Infrastructures Cloud",
+      "interet_bts": "Cet article présente un intérêt modéré pour un étudiant en BTS SIO SISR car il aborde la gestion des pannes de services cloud essentiels (Microsoft 365) et la sécurité des infrastructures étatiques face aux cyberattaques, illustrant la criticité de la dépendance aux grands acteurs technologiques et de la continuité d'activité.",
+      "lien": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ministeres-pirates-pannes-microsoft-365-les-revelations-d-un-week-end-sous-tension",
+      "date_publication": "2026-12-14 08:15:00",
+      "score_pertinence": 65
     }
   ]
 }
