@@ -918,3 +918,182 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
         padding-left: 1rem;
     }
 }
+
+
+/* ---------- Cartes plus compactes : compétences et veille ---------- */
+/* Les cartes de compétences gardent leur hauteur naturelle au lieu de
+   s'étirer sur toute la hauteur de la carte la plus longue. */
+.competences {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+.competences > .carte {
+    height: auto;
+    align-self: start;
+    padding: 1.1rem;
+}
+.competences .carte-tete {
+    gap: .7rem;
+    margin-bottom: .65rem;
+}
+.competences .carte-tete .icone {
+    width: 44px;
+    height: 44px;
+}
+.competences .carte-tete .icone .ico {
+    width: 22px;
+    height: 22px;
+}
+.competences .carte-tete h3 {
+    font-size: .98rem;
+}
+.competences .carte-tete .texte {
+    font-size: .88rem;
+    line-height: 1.45;
+    margin-bottom: 0;
+}
+.competences .carte .tag {
+    padding: .3rem .5rem;
+    font-size: .62rem;
+}
+
+/* Articles de veille : conserver les informations, mais limiter leur
+   hauteur visuelle pour faciliter le survol de la liste. */
+#articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+#articles > .carte {
+    height: auto;
+    align-self: start;
+    padding: 1.1rem;
+}
+#articles .carte-tete {
+    gap: .7rem;
+    margin-bottom: .65rem;
+}
+#articles .carte-tete .icone {
+    width: 42px;
+    height: 42px;
+}
+#articles .carte-tete h3 {
+    font-size: .98rem;
+    line-height: 1.25;
+}
+#articles .carte-tete .badge {
+    font-size: .58rem;
+    padding: .18rem .4rem;
+    margin-bottom: .3rem;
+}
+#articles .carte > .texte {
+    font-size: .9rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    margin-bottom: .7rem;
+}
+#articles .carte-liste li {
+    font-size: .85rem;
+    line-height: 1.45;
+    padding: .22rem 0;
+    align-items: flex-start;
+}
+#articles .carte-liste li span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+#articles .carte-bas {
+    margin-top: .75rem;
+    padding-top: .65rem;
+    font-size: .62rem;
+}
+#articles .carte-bas .voir {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 1000px) {
+    .competences,
+    #articles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 620px) {
+    .competences,
+    #articles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ---------- Veille : archive éditoriale compacte ---------- */
+.veille-meta {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:.5rem 1.5rem; padding:.7rem 0; margin-bottom:1.2rem;
+    border-top:1px solid var(--ligne); border-bottom:1px solid var(--ligne);
+    color:var(--gris); font-family:var(--titre); font-size:.68rem; text-transform:uppercase;
+}
+.veille-meta strong { color:var(--accent); font-size:1.15rem; }
+.veille-archives { display:grid; gap:2rem; }
+.veille-annee { min-width:0; }
+.veille-annee-tete {
+    display:flex; align-items:baseline; gap:.8rem;
+    border-bottom:2px solid var(--encre); padding-bottom:.45rem; margin-bottom:.2rem;
+}
+.veille-annee-tete h3 {
+    margin:0; font-family:var(--titre); font-size:clamp(1.7rem,3vw,2.4rem);
+    letter-spacing:-.08em; color:var(--accent);
+}
+.veille-annee-tete span { color:var(--gris); font-family:var(--titre); font-size:.65rem; text-transform:uppercase; }
+.veille-ligne {
+    display:grid; grid-template-columns:145px minmax(0,1fr) auto; gap:1rem;
+    align-items:start; padding:1rem 0; border-bottom:1px solid var(--ligne);
+}
+.veille-date { padding-top:.15rem; color:var(--gris); font-family:var(--titre); font-size:.65rem; text-transform:uppercase; }
+.veille-contenu { min-width:0; }
+.veille-domaine {
+    display:inline-block; margin-bottom:.25rem; padding:.12rem .35rem;
+    background:var(--accent-soft); border:1px solid var(--ligne);
+    font-family:var(--titre); font-size:.58rem; line-height:1.4; text-transform:uppercase;
+}
+.veille-titre { margin:0 0 .35rem; font-size:1rem; line-height:1.35; }
+.veille-resume { margin:0; color:var(--gris); font-size:.86rem; line-height:1.5; }
+.veille-actions { display:flex; flex-direction:column; align-items:flex-end; gap:.45rem; white-space:nowrap; }
+.veille-score { color:var(--gris); font-family:var(--titre); font-size:.62rem; }
+.veille-lire { display:inline-block; padding:.35rem .55rem; border:1px solid var(--encre); color:var(--encre); font-family:var(--titre); font-size:.62rem; text-decoration:none; text-transform:uppercase; }
+.veille-lire:hover { background:var(--accent); color:#fff; }
+.veille-plus { margin-top:.45rem; font-size:.8rem; }
+.veille-plus summary { width:fit-content; cursor:pointer; color:var(--accent); font-family:var(--titre); font-size:.62rem; text-transform:uppercase; }
+.veille-analyse { padding:.55rem .75rem; margin-top:.45rem; background:var(--teinte); border-left:2px solid var(--accent); }
+.veille-detail { margin:.25rem 0; color:var(--gris); font-size:.8rem; line-height:1.5; }
+.veille-detail strong { color:var(--encre); }
+@media(max-width:700px) {
+    .veille-ligne { grid-template-columns:1fr auto; gap:.25rem .7rem; }
+    .veille-date { grid-column:1 / -1; }
+    .veille-contenu { grid-column:1; }
+    .veille-actions { grid-column:2; grid-row:2; }
+}
+@media(max-width:440px) {
+    .veille-ligne { grid-template-columns:minmax(0,1fr); }
+    .veille-actions { grid-column:1; grid-row:auto; flex-direction:row; align-items:center; }
+}
+
+
+/* Veille : retrouver la présentation en colonne de la version de référence. */
+#articles .veille-annee {
+    width: min(100%, 408px);
+}
+#articles .veille-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+}
+#articles .veille-grille > .veille-carte {
+    width: 100%;
+    max-width: none;
+}
