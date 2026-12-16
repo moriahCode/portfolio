@@ -1029,8 +1029,14 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 .veille-score { color:var(--gris); font-family:var(--titre); font-size:.62rem; }
 .veille-lire { display:inline-block; padding:.35rem .55rem; border:1px solid var(--encre); color:var(--encre); font-family:var(--titre); font-size:.62rem; text-decoration:none; text-transform:uppercase; }
 .veille-lire:hover { background:var(--accent); color:#fff; }
-.veille-plus { margin-top:.45rem; font-size:.8rem; }
-.veille-plus summary { width:fit-content; cursor:pointer; color:var(--accent); font-family:var(--titre); font-size:.62rem; text-transform:uppercase; }
+.veille-plus {
+    display:inline-block; margin-top:.45rem; padding:0;
+    border:0; background:transparent; color:var(--accent);
+    cursor:pointer; font-family:var(--titre); font-size:.62rem;
+    font-weight:700; text-transform:uppercase; text-align:left;
+}
+.veille-plus:hover { text-decoration:underline; text-underline-offset:.2em; }
+#articles .carte-liste[hidden] { display:none; }
 .veille-analyse { padding:.55rem .75rem; margin-top:.45rem; background:var(--teinte); border-left:2px solid var(--accent); }
 .veille-detail { margin:.25rem 0; color:var(--gris); font-size:.8rem; line-height:1.5; }
 .veille-detail strong { color:var(--encre); }
