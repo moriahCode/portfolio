@@ -1231,85 +1231,55 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 }
 
 
-/* Veille : réduire la largeur des cartes sans réduire leur hauteur. */
+
+
+/* Veille : cartes compactes, en grille classique, regroupées par année. */
 #articles .veille-grille {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 320px));
-    justify-content: start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 1.2rem;
-}
-#articles .veille-grille > .veille-carte {
-    width: 100%;
-    max-width: 320px;
-}
-@media (max-width: 700px) {
-    #articles .veille-grille {
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-    }
-    #articles .veille-grille > .veille-carte {
-        max-width: none;
-    }
-}
-
-
-/* Correctif de largeur : la zone des archives et ses grilles utilisent
-   toute la largeur du contenu, avec trois cartes côte à côte. */
-main > section:has(#articles) {
-    width: 100%;
-}
-#articles.veille-archives,
-#articles.veille-archives > .veille-annee,
-#articles .veille-grille {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0;
-}
-#articles .veille-grille {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    justify-content: stretch;
-    gap: 1.2rem;
+    gap: 1rem;
+    overflow: visible;
 }
 #articles .veille-grille > .veille-carte {
     width: 100%;
     max-width: none;
     min-width: 0;
+    padding: .8rem;
+}
+#articles .veille-carte .carte-tete {
+    gap: .55rem;
+    margin-bottom: .45rem;
+}
+#articles .veille-carte .carte-tete .icone {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+}
+#articles .veille-carte .carte-tete h3 {
+    font-size: .86rem;
+    line-height: 1.22;
+}
+#articles .veille-carte .veille-resume-carte {
+    -webkit-line-clamp: 2;
+    margin-bottom: .4rem;
+    font-size: .8rem;
+    line-height: 1.4;
+}
+#articles .veille-carte .veille-details {
+    margin: .2rem 0 .4rem;
+}
+#articles .veille-carte .carte-bas {
+    margin-top: .45rem;
+    padding-top: .4rem;
 }
 @media (max-width: 900px) {
     #articles .veille-grille {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 @media (max-width: 620px) {
     #articles .veille-grille {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-}
-
-
-/* Archives de veille : une seule rangée horizontale, défilable. */
-#articles .veille-grille {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 1.2rem;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: .25rem .25rem 1rem;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-}
-#articles .veille-grille > .veille-carte {
-    flex: 0 0 clamp(280px, 30vw, 360px);
-    width: clamp(280px, 30vw, 360px);
-    max-width: none;
-    scroll-snap-align: start;
-}
-@media (max-width: 620px) {
-    #articles .veille-grille > .veille-carte {
-        flex-basis: min(84vw, 340px);
-        width: min(84vw, 340px);
+        grid-template-columns: minmax(0, 1fr);
     }
 }
