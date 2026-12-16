@@ -1250,3 +1250,38 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
         max-width: none;
     }
 }
+
+
+/* Correctif de largeur : la zone des archives et ses grilles utilisent
+   toute la largeur du contenu, avec trois cartes côte à côte. */
+main > section:has(#articles) {
+    width: 100%;
+}
+#articles.veille-archives,
+#articles.veille-archives > .veille-annee,
+#articles .veille-grille {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+}
+#articles .veille-grille {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    justify-content: stretch;
+    gap: 1.2rem;
+}
+#articles .veille-grille > .veille-carte {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+@media (max-width: 900px) {
+    #articles .veille-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 620px) {
+    #articles .veille-grille {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
