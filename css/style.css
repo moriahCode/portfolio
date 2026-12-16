@@ -1285,3 +1285,31 @@ main > section:has(#articles) {
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+
+
+/* Archives de veille : une seule rangée horizontale, défilable. */
+#articles .veille-grille {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .25rem .25rem 1rem;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+#articles .veille-grille > .veille-carte {
+    flex: 0 0 clamp(280px, 30vw, 360px);
+    width: clamp(280px, 30vw, 360px);
+    max-width: none;
+    scroll-snap-align: start;
+}
+@media (max-width: 620px) {
+    #articles .veille-grille > .veille-carte {
+        flex-basis: min(84vw, 340px);
+        width: min(84vw, 340px);
+    }
+}
