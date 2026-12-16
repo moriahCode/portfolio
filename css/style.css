@@ -1046,8 +1046,8 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
     border-bottom:2px solid var(--encre); padding-bottom:.45rem; margin-bottom:.2rem;
 }
 .veille-annee-tete h3 {
-    margin:0; font-family:var(--titre); font-size:clamp(1.7rem,3vw,2.4rem);
-    letter-spacing:-.08em; color:var(--accent);
+    margin:0; font-family:var(--titre); font-size:clamp(2.5rem,5vw,3.6rem);
+    font-weight:700; line-height:1; letter-spacing:-.09em; color:var(--accent);
 }
 .veille-annee-tete span { color:var(--gris); font-family:var(--titre); font-size:.65rem; text-transform:uppercase; }
 .veille-ligne {
