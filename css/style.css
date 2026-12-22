@@ -1052,16 +1052,51 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 }
 
 
-/* Veille : retrouver la présentation en colonne de la version de référence. */
+/* Veille : cartes alignées comme les réalisations du portfolio. */
 #articles .veille-annee {
-    width: min(100%, 408px);
+    width: 100%;
+    min-width: 0;
 }
+
 #articles .veille-grille {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 1.2rem;
 }
+
 #articles .veille-grille > .veille-carte {
     width: 100%;
     max-width: none;
+    min-width: 0;
+    height: 100%;
+}
+
+#articles .veille-carte {
+    display: flex;
+    flex-direction: column;
+}
+
+#articles .veille-carte .veille-resume-carte {
+    min-height: 5.4em;
+}
+
+#articles .veille-carte .veille-plus {
+    align-self: flex-start;
+}
+
+#articles .veille-carte .carte-bas {
+    margin-top: auto;
+}
+
+@media (max-width: 1000px) {
+    #articles .veille-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    #articles .veille-grille {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
