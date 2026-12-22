@@ -1107,3 +1107,59 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* TechSolutions — galerie de captures et documentation SLAM */
+.tech-galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+}
+.tech-capture {
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+}
+.tech-capture > a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--ligne);
+    background: var(--teinte);
+}
+.tech-capture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+    transition: transform .2s ease;
+}
+.tech-capture > a:hover img {
+    transform: scale(1.025);
+}
+.tech-capture figcaption {
+    display: grid;
+    gap: .35rem;
+    padding-top: .9rem;
+}
+.tech-capture figcaption strong {
+    font-family: var(--titre);
+    font-size: .85rem;
+}
+.tech-capture figcaption span {
+    color: var(--gris);
+    font-size: .9rem;
+}
+.tech-parcours {
+    padding-left: 1.5rem;
+    max-width: 850px;
+}
+.tech-parcours li {
+    padding: .35rem 0 .35rem .35rem;
+}
+@media (max-width: 700px) {
+    .tech-galerie {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
