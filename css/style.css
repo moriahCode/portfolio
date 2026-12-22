@@ -1052,14 +1052,21 @@ main.panneau > section + section { border-top: 1px solid var(--ligne); }
 }
 
 
-/* Veille : cartes alignées comme les réalisations du portfolio. */
+/* Veille : chaque année occupe toute la largeur, ses articles sont côte à côte. */
+#articles {
+    display: block;
+    width: 100%;
+}
+
 #articles .veille-annee {
     width: 100%;
     min-width: 0;
+    margin-bottom: 2rem;
 }
 
 #articles .veille-grille {
     display: grid;
+    width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
     gap: 1.2rem;
